@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f4efe4;
+  --ink: #2a2018;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-feature-settings: "ss01", "cv01";
+  }
+  /* Warm atmosphere + faint grain over the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 700px at 12% -5%, rgba(194, 136, 43, 0.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(188, 74, 46, 0.07), transparent 55%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: rgba(188, 74, 46, 0.22);
+  }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #cbbda3;
+    border: 3px solid var(--paper);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #b9a986; }
+}
+
+@layer components {
+  .hairline { border: 1px solid theme("colors.line.DEFAULT"); }
+  .eyebrow {
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: theme("colors.ink.faint");
+  }
+  .card {
+    background: rgba(255, 253, 248, 0.7);
+    border: 1px solid theme("colors.line.DEFAULT");
+    backdrop-filter: blur(2px);
+  }
+  .stat-num {
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---- Leaflet overrides para casar com a estética terrosa ---- */
+.leaflet-container {
+  font-family: var(--font-atkinson), system-ui, sans-serif;
+  background: #e7decd !important;
+}
+.leaflet-popup-content-wrapper {
+  background: #fffdf8;
+  color: var(--ink);
+  border-radius: 10px;
+  border: 1px solid #d8cdb8;
+  box-shadow: 0 18px 40px -18px rgba(42, 32, 24, 0.4);
+}
+.leaflet-popup-tip { background: #fffdf8; border: 1px solid #d8cdb8; }
+.leaflet-popup-content { margin: 12px 14px; line-height: 1.45; }
+.leaflet-bar a,
+.leaflet-control-zoom a {
+  background: #fffdf8;
+  color: var(--ink);
+  border-bottom-color: #d8cdb8;
+}
+.leaflet-bar a:hover { background: #f1e9da; }
+.leaflet-control-attribution {
+  background: rgba(255, 253, 248, 0.78) !important;
+  font-size: 9px;
+}
+/* Rótulos (tooltips) do mapa como chips discretos */
+.leaflet-tooltip {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid #d8cdb8;
+  border-radius: 7px;
+  color: #2a2018;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  box-shadow: 0 6px 16px -10px rgba(42, 32, 24, 0.5);
+}
+.leaflet-tooltip.muni-label {
+  font-weight: 600;
+  font-size: 10.5px;
+}
+.leaflet-tooltip-top::before { border-top-color: #d8cdb8; }
+.leaflet-tooltip-bottom::before { border-bottom-color: #d8cdb8; }
